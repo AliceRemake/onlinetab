@@ -19,7 +19,7 @@
     "@mui/material": "^7.2.0",
     "@mui/x-tree-view": "^8.8.0",
     "material-ui-popup-state": "^5.3.6",
-    "octokit": "^5.0.3",
+    "octokit": "^5.0.5",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
