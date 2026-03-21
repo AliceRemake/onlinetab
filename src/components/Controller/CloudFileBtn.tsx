@@ -42,9 +42,6 @@ const CloudFileBtn = (_props: Props) => {
 
     const sync = async (path: string): Promise<Array<TreeViewItem>> => {
 
-        console.log(`import.meta.env.VITE_OWNER: ${import.meta.env.VITE_OWNER}`)
-        console.log(`import.meta.env.VITE_REPO: ${import.meta.env.VITE_REPO}`)
-
         const newGpFiles = (await octokit!.rest.repos
             .getContent({
                 owner: import.meta.env.VITE_OWNER,
@@ -74,7 +71,6 @@ const CloudFileBtn = (_props: Props) => {
     }
 
     useEffect(() => {
-        console.log("import.meta.env.VITE_TOKEN: ", import.meta.env.VITE_TOKEN)
         setOctokit(new Octokit({ auth: import.meta.env.VITE_TOKEN }));
     }, [])
 
