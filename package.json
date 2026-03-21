@@ -1,12 +1,10 @@
 {
-  "name": "vite-react",
-  "private": true,
+  "name": "onlinetab",
+  "private": false,
   "version": "0.0.0",
-  "homepage": "https://AliceRemake.github.io/onlinetab",
+  "homepage": "http://onlinetab.aliceremake.cn/",
   "type": "module",
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist",
     "dev": "vite --force",
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",

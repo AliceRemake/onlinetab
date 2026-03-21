@@ -38,8 +38,13 @@ const CloudFileBtn = (_props: Props) => {
     const [isOpen, setIsOpen] = useState<boolean>(false)
     const [octokit, setOctokit] = useState<Octokit | null>(null)
     const [treeViewItems, setTreeViewItems] = useState<Array<TreeViewItem>>([])
+    const [syncTrigger, setSyncTrigger] = useState<boolean>(false)
 
     const sync = async (path: string): Promise<Array<TreeViewItem>> => {
+
+        console.log(`import.meta.env.VITE_OWNER: ${import.meta.env.VITE_OWNER}`)
+        console.log(`import.meta.env.VITE_REPO: ${import.meta.env.VITE_REPO}`)
+
         const newGpFiles = (await octokit!.rest.repos
             .getContent({
                 owner: import.meta.env.VITE_OWNER,
@@ -69,15 +74,16 @@ const CloudFileBtn = (_props: Props) => {
     }
 
     useEffect(() => {
+        console.log("import.meta.env.VITE_TOKEN: ", import.meta.env.VITE_TOKEN)
         setOctokit(new Octokit({ auth: import.meta.env.VITE_TOKEN }));
     }, [])
 
     useEffect(() => {
         (async () => { setTreeViewItems(await sync(".")) })()
-    }, [octokit])
+    }, [octokit, syncTrigger])
 
     return <>
-        <IconButton size="large" color="inherit" onClick={() => { setIsOpen(true) }}>
+        <IconButton size="large" color="inherit" onClick={() => { setIsOpen(true); setSyncTrigger(!syncTrigger) }}>
             <CloudIcon />
         </IconButton>
         <Drawer anchor="left" open={isOpen} onClose={() => { setIsOpen(false) }}>
